@@ -1,0 +1,70 @@
+﻿@model CarwashWebApp.Models.SendCodeRequest
+@{
+    ViewData["Title"] = "Login";
+}
+
+<!-- ✅ Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #f5f7fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border-radius: 10px;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="text-center mb-4">Carwash Login</h4>
+
+                    <form asp-action="SendCode" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <div class="input-group">
+                                <!-- Dropdown and input combined -->
+                                <select id="countrySelect" class="form-select" style="max-width: 120px;" onchange="updatePhoneCode()">
+                                    <option value="+974" selected>🇶🇦 +974</option>
+                                    <option value="+63">🇵🇭 +63</option>
+                                </select>
+
+                                <input type="text" id="phoneInput" name="PhoneNumber" class="form-control" placeholder="Enter number" required />
+                            </div>
+                            <div class="form-text">Enter your number without the leading 0.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mt-2">Send Code</button>
+                    </form>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger mt-3 text-center">@ViewBag.Error</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Keep track of selected country code
+    let selectedCode = document.getElementById("countrySelect").value;
+
+    function updatePhoneCode() {
+        selectedCode = document.getElementById("countrySelect").value;
+    }
+
+    // Combine selected code + phone number before sending
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function (event) {
+        const number = document.getElementById("phoneInput").value.trim();
+        const fullNumber = selectedCode + number.replace(/^0+/, ""); // remove leading 0
+        document.getElementById("phoneInput").value = fullNumber;
+    });
+</script>
